@@ -140,6 +140,16 @@
 
 # Headers específicos para archivos estáticos
 [[headers]]
+  for = "/visualizador/*"
+  [headers.values]
+    Permissions-Policy = "camera=(self), xr-spatial-tracking=(self), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/*.usdz"
+  [headers.values]
+    Content-Type = "model/vnd.usdz+zip"
+
+[[headers]]
   for = "/*.css"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"

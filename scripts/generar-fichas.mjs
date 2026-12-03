@@ -12,6 +12,21 @@ vm.runInNewContext(await fs.readFile(path.join(root,'catalogo-datos.js'),'utf8')
 const products=JSON.parse(JSON.stringify(context.window.CATALOGO_PRODUCTOS)).filter(p=>p.activo!==false);
 const h=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const plain=v=>String(v).replace(/<[^>]*>/g,' ').replaceAll('&amp;','&').replaceAll('&nbsp;',' ').replace(/\s+/g,' ').trim();
+// Retain verified image metadata when rebuilding an unchanged product photo.
+async function writeProductPage(filename, output) {
+ let previous='';
+ try { previous=await fs.readFile(filename,'utf8'); } catch(error) { if(error.code!=='ENOENT')throw error; }
+ const block=previous.match(/<script[^>]*id="alma-imagen-principal"[^>]*>([\s\S]*?)<\/script>/);
+ if(block){
+  const image=JSON.parse(block[1])['@graph'].find(item=>item['@type']==='ImageObject');
+  const current=output.match(/property="og:image" content="([^"]+)"/);
+  if(image?.contentUrl===current?.[1]){
+   const metadata=[...previous.matchAll(/<meta\b[^>]+>/g)].map(match=>match[0]).filter(tag=>/property="og:image:|name="twitter:/.test(tag));
+   output=output.replace('</head>',metadata.join('\n')+block[0]+'\n</head>');
+  }
+ }
+ await fs.writeFile(filename,output);
+}
 const price=p=>(p.precioDesde?'Desde ':'')+new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(p.precio);
 const page=p=>`/juegos/${p.id}`;
 const abs=s=>origin+'/'+s.replace(/^\//,'');
@@ -95,7 +110,7 @@ for(const p of expanded){
  ${variants}<div class="ficha-detail-grid"><section class="ficha-section"><h2>Qué incluye</h2><ul class="ficha-includes">${p.incluye.map(x=>`<li>${h(x.replace(/^\d+\.\s*/,''))}</li>`).join('')}</ul>${p.suplemento?`<p class="ficha-notice">${h(p.suplemento.nombre)}: ${h(price(p.suplemento))}. <a href="/juegos/liquido-burbujas-1l">Ver el líquido por separado</a>.</p>`:''}</section><section class="ficha-section"><h2>${p.venta?'Coordinación':'Requisitos del lugar'}</h2><p>${h(p.requisitos)}</p>${!p.venta?'<p>Envía fotos, un video y las medidas del espacio y del acceso. La instalación final depende de la revisión técnica y de las condiciones del lugar.</p><p>Los juegos requieren supervisión de un adulto responsable.</p>':''}${choices.length?`<h3>Opciones que podemos coordinar</h3><ul>${choices.map(x=>`<li>${h(x)}</li>`).join('')}</ul>`:''}</section></div>
  ${faqMarkup(faqs)}<section class="ficha-section ficha-help"><h2>Preparemos tu celebración</h2><p>Cuéntanos la fecha y la comuna. Te ayudamos a revisar qué juego se adapta a tu espacio.</p><a class="ficha-button" href="${h(whatsapp(p))}" data-producto="${p.id}">Cotizar por WhatsApp</a><a class="ficha-text-link" href="/elegir-juegos-infantiles">Comparar opciones para mi evento</a></section>`;
  const graph=[business,service(p),{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:origin+'/'},{'@type':'ListItem',position:2,name:'Juegos y precios',item:origin+'/#catalogo'},{'@type':'ListItem',position:3,name:p.nombre,item:origin+url}]},faqSchema(faqs)];
- await fs.writeFile(path.join(root,'juegos',p.id+'.html'),document(p.nombre,`${p.nombre}: ${price(p)}, ${p.duracion.toLowerCase()}. Consulta componentes, medidas y disponibilidad en Machalí y Rancagua.`,url,body,graph,p.imagen));
+ await writeProductPage(path.join(root,'juegos',p.id+'.html'),document(p.nombre,`${p.nombre}: ${price(p)}, ${p.duracion.toLowerCase()}. Consulta componentes, medidas y disponibilidad en Machalí y Rancagua.`,url,body,graph,p.imagen));
 }
 
 const guideBody=`<section class="ficha-guide-hero"><span class="eyebrow">ELIGE CON CALMA</span><h1>Qué juego elegir para tu celebración</h1><p>Compara edades, espacio y lo que incluye cada servicio de ALMA Kids. Antes de reservar, revisamos las fotos y medidas de tu lugar.</p><a class="ficha-button" href="/#catalogo">Ver todos los juegos y precios</a></section>${faqMarkup(guideFaqs)}<section class="ficha-section"><h2>Comparación rápida de sets</h2><div class="ficha-table-wrap"><table><thead><tr><th scope="col">Set</th><th scope="col">Edad recomendada</th><th scope="col">Duración</th><th scope="col">Precio CLP</th></tr></thead><tbody>${products.filter(p=>p.categoria==='packs').map(p=>`<tr><th scope="row"><a href="${page(p)}">${h(p.nombre)}</a></th><td>${h(p.edadesRecomendadas)}</td><td>${h(p.duracion)}</td><td>${h(price(p))}</td></tr>`).join('')}</tbody></table></div><p>El espacio y las opciones se detallan en cada ficha. Las edades orientan la elección; no reemplazan la supervisión ni la revisión del lugar.</p></section>`;
@@ -105,7 +120,7 @@ await fs.writeFile(path.join(root,'elegir-juegos-infantiles.html'),document('Có
 let home=await fs.readFile(path.join(root,'index.html'),'utf8');
 const cards=products.map(p=>`<article class="catalogo-card ${p.destacado?'destacado':''}" data-id="${p.id}"><a class="catalogo-card-media" href="${page(p)}">${p.badge?`<span class="catalogo-card-badge">${h(p.badge)}</span>`:''}<img src="${h(p.imagen)}" alt="${h(p.altImagen||p.nombre)}" loading="lazy" decoding="async"></a><div class="catalogo-card-body"><div class="catalogo-card-header"><span class="catalogo-card-cat">${h(p.categoriaNombre)}</span><h3 class="catalogo-card-title"><a href="${page(p)}">${h(p.nombre)}</a></h3></div><div class="catalogo-card-chips"><span class="catalogo-chip">${h(p.duracion)}</span><span class="catalogo-chip">${h(p.medidasEspacio)}</span><span class="catalogo-chip">${h(p.edadesRecomendadas)}</span></div><p class="catalogo-card-desc">${h(p.resumen)}</p><div class="catalogo-card-incluye"><strong class="catalogo-incluye-title">Qué incluye</strong><ul>${p.incluye.slice(0,3).map(x=>`<li>${h(x)}</li>`).join('')}</ul></div><div class="catalogo-card-footer"><div class="catalogo-card-price-box"><span class="catalogo-price-label">Valor de referencia</span><div class="catalogo-price-val">${h(price(p))}</div></div><div class="catalogo-card-actions"><a class="btn-catalogo-details" href="${page(p)}">Ver ficha</a><a class="btn-catalogo-wsp" href="${h(whatsapp(p))}" data-catalogo-cotizar="${p.id}" target="_blank" rel="noopener noreferrer">Cotizar</a></div></div></div></article>`).join('\n');
 home=home.replace(/(<div id="catalogo-grid"[^>]*>)[\s\S]*?(\n\s*<\/div>\s*<\/div>\s*<\/section>)/,(_match,open,close)=>`${open}\n<!-- INICIO CATALOGO GENERADO -->\n${cards}\n<!-- FIN CATALOGO GENERADO -->${close}`);
-home=home.replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/g,'');
+home=home.replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/g,block=>block.includes('id="alma-imagen-principal"')?block:'');
 const homeFAQs=[...home.matchAll(/<div class="faq-accordion-item(?: active)?">[\s\S]*?<span>([\s\S]*?)<\/span>[\s\S]*?<div class="faq-accordion-body-inner">([\s\S]*?)<\/div>/g)].map(m=>[plain(m[1]),plain(m[2])]);
 const offers=expanded.filter(p=>!p.variantes).map(p=>({...offer(p),itemOffered:{'@id':origin+page(p)+'#servicio'}}));
 home=home.replace('</head>',`${json([{...business,hasOfferCatalog:{'@type':'OfferCatalog','@id':origin+'/#catalogo-servicios',name:'Juegos, sets y adicionales ALMA Kids',itemListElement:offers}},{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'ALMA Kids',publisher:{'@id':business['@id']}},...expanded.filter(p=>!p.variantes).map(service),faqSchema(homeFAQs)])}\n</head>`);
@@ -114,7 +129,7 @@ await fs.writeFile(path.join(root,'index.html'),home);
 // Preserve existing indexed URLs and add every new, internally linked service page.
 let sitemap=await fs.readFile(path.join(root,'sitemap.xml'),'utf8');
 sitemap=sitemap.replace(/\s*<url><loc>https:\/\/www\.almakids\.cl\/(?:juegos\/[^<]+|elegir-juegos-infantiles|servicios|como-reservar|contacto)<\/loc>[\s\S]*?<\/url>/g,'');
-for(const url of ['/', '/faq.html']){const escaped=(origin+url).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');sitemap=sitemap.replace(new RegExp(`(<loc>${escaped}</loc><lastmod>)[^<]+`),`$1${date}`);}
+// Existing homepage and FAQ modification dates belong to their actual edits.
 const additions=[...expanded.map(page),'/elegir-juegos-infantiles','/servicios','/como-reservar','/contacto'].map(url=>`  <url><loc>${origin+url}</loc><lastmod>${date}</lastmod></url>`).join('\n');
 sitemap=sitemap.replace('</urlset>',additions+'\n</urlset>');
 await fs.writeFile(path.join(root,'sitemap.xml'),sitemap);

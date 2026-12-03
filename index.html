@@ -161,6 +161,8 @@
   <link rel="stylesheet" href="empresas.css?v=20261119-01">
 <link rel="stylesheet" href="visualizador-beta-entry.css?v=20261120-r3">
 <link rel="stylesheet" href="resenas-google-20261121.css">
+<link rel="stylesheet" href="mejoras-diciembre.css?v=20261203-2">
+<script src="mejoras-diciembre.js?v=20261203-1" defer></script>
 <script type="application/ld+json" id="alma-datos-servicios">{
   "@context": "https://schema.org",
   "@graph": [
@@ -1587,17 +1589,39 @@
                     </div>
                     <div class="availability-form">
                         <input type="date" id="quickCheckFecha" class="availability-input" aria-label="Fecha del evento">
-                        <select id="quickCheckComuna" class="availability-select" aria-label="Comuna">
-                            <option value="Machalí">Machalí</option>
-                            <option value="Rancagua">Rancagua</option>
-                            <option value="Graneros">Graneros</option>
-                            <option value="Rengo">Rengo</option>
-                            <option value="Coya">Coya</option>
-                            <option value="Codegua">Codegua</option>
-                            <option value="Olivar">Olivar</option>
-                            <option value="Gultro / Los Lirios">Gultro / Los Lirios</option>
-                            <option value="Otra Comuna">Otra Comuna</option>
-                        </select>
+                        <select id="quickCheckComuna" class="availability-select" aria-label="Comuna"><option value="Chimbarongo">Chimbarongo</option>
+<option value="Chépica">Chépica</option>
+<option value="Codegua">Codegua</option>
+<option value="Coinco">Coinco</option>
+<option value="Coltauco">Coltauco</option>
+<option value="Doñihue">Doñihue</option>
+<option value="Graneros">Graneros</option>
+<option value="La Estrella">La Estrella</option>
+<option value="Las Cabras">Las Cabras</option>
+<option value="Litueche">Litueche</option>
+<option value="Lolol">Lolol</option>
+<option value="Machalí" selected>Machalí</option>
+<option value="Malloa">Malloa</option>
+<option value="Marchigüe">Marchigüe</option>
+<option value="Mostazal">Mostazal</option>
+<option value="Nancagua">Nancagua</option>
+<option value="Navidad">Navidad</option>
+<option value="Olivar">Olivar</option>
+<option value="Palmilla">Palmilla</option>
+<option value="Paredones">Paredones</option>
+<option value="Peralillo">Peralillo</option>
+<option value="Peumo">Peumo</option>
+<option value="Pichidegua">Pichidegua</option>
+<option value="Pichilemu">Pichilemu</option>
+<option value="Placilla">Placilla</option>
+<option value="Pumanque">Pumanque</option>
+<option value="Quinta de Tilcoco">Quinta de Tilcoco</option>
+<option value="Rancagua">Rancagua</option>
+<option value="Rengo">Rengo</option>
+<option value="Requínoa">Requínoa</option>
+<option value="San Fernando">San Fernando</option>
+<option value="San Vicente de Tagua Tagua">San Vicente de Tagua Tagua</option>
+<option value="Santa Cruz">Santa Cruz</option><option value="Las Condes">Las Condes</option><option value="Otra Comuna">Otra comuna o localidad</option></select>
                         <button type="button" class="availability-btn" onclick="window.consultarDisponibilidadExpress()">
                             <i class="fab fa-whatsapp"></i> Consultar Fecha
                         </button>
@@ -1605,8 +1629,13 @@
                 </div>
             </div>
 
+<div class="alma-catalog-search">
+  <div><label for="catalogo-busqueda">Encuentra su próximo juego favorito</label><p>Busca por nombre o tipo de juego y combina los filtros.</p></div>
+  <div><input type="search" id="catalogo-busqueda" placeholder="Ej. piscina, castillo o burbujas" autocomplete="off" aria-controls="catalogo-grid" aria-describedby="catalogo-resultados"><p id="catalogo-resultados" role="status" aria-live="polite"></p></div>
+</div>
+
             <!-- Filtros interactivos por Categoría -->
-            <div class="catalogo-filters" role="tablist" aria-label="Filtro de productos">
+            <div class="catalogo-filters" role="group" aria-label="Filtro de productos">
                 <button type="button" class="catalogo-filter-btn active" data-filter="todos">
                     <i class="fas fa-border-all"></i> Todos los servicios
                 </button>
@@ -1724,17 +1753,7 @@
                             Lugar y Fecha del Evento
                         </h3>
                         <div style="display:flex; flex-direction:column; gap:10px;">
-                            <select id="cotizadorComunaSelect" class="cotizador-select" aria-label="Comuna del evento">
-                                <option value="Machalí">Machalí (Traslado 100% Gratis con Sets)</option>
-                                <option value="Rancagua">Rancagua (Traslado 100% Gratis con Sets)</option>
-                                <option value="Graneros">Graneros</option>
-                                <option value="Rengo">Rengo</option>
-                                <option value="Coya">Coya</option>
-                                <option value="Codegua">Codegua</option>
-                                <option value="Olivar">Olivar</option>
-                                <option value="Gultro / Los Lirios">Gultro / Los Lirios</option>
-                                <option value="Otra Comuna">Otra Comuna (Consultar traslado)</option>
-                            </select>
+                            <select id="cotizadorComunaSelect" class="cotizador-select" aria-label="Comuna del evento"><option value="Chimbarongo">Chimbarongo</option><option value="Chépica">Chépica</option><option value="Codegua">Codegua</option><option value="Coinco">Coinco</option><option value="Coltauco">Coltauco</option><option value="Doñihue">Doñihue</option><option value="Graneros">Graneros</option><option value="La Estrella">La Estrella</option><option value="Las Cabras">Las Cabras</option><option value="Litueche">Litueche</option><option value="Lolol">Lolol</option><option value="Machalí" selected>Machalí (Traslado gratis con Sets)</option><option value="Malloa">Malloa</option><option value="Marchigüe">Marchigüe</option><option value="Mostazal">Mostazal</option><option value="Nancagua">Nancagua</option><option value="Navidad">Navidad</option><option value="Olivar">Olivar</option><option value="Palmilla">Palmilla</option><option value="Paredones">Paredones</option><option value="Peralillo">Peralillo</option><option value="Peumo">Peumo</option><option value="Pichidegua">Pichidegua</option><option value="Pichilemu">Pichilemu</option><option value="Placilla">Placilla</option><option value="Pumanque">Pumanque</option><option value="Quinta de Tilcoco">Quinta de Tilcoco</option><option value="Rancagua">Rancagua (Traslado gratis con Sets)</option><option value="Rengo">Rengo</option><option value="Requínoa">Requínoa</option><option value="San Fernando">San Fernando</option><option value="San Vicente de Tagua Tagua">San Vicente de Tagua Tagua</option><option value="Santa Cruz">Santa Cruz</option><option value="Las Condes">Las Condes (Consultar traslado)</option><option value="Otra Comuna">Otra comuna o localidad</option></select>
                             <label class="cotizador-field">Fecha tentativa del evento
                                 <input type="date" id="cotizadorFechaInput" class="cotizador-input">
                             </label>
@@ -2226,46 +2245,44 @@
             <h2 class="section-title" data-reveal>Zonas de atención</h2>
             <p class="section-subtitle">Arriendo de juegos inflables a domicilio en Machalí, Rancagua y comunas de la Región de O’Higgins, previa coordinación.</p>
 
-            <div class="coverage-grid">
-                <a href="juegos-inflables-machali.html" class="coverage-item primary" style="text-decoration: none; color: inherit;">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Machalí (Base)</span>
-                </a>
-                <a href="juegos-inflables-rancagua.html" class="coverage-item" style="text-decoration: none; color: inherit;">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Rancagua</span>
-                </a>
-                <div class="coverage-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Rengo</span>
-                </div>
-                <div class="coverage-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Coya</span>
-                </div>
-                <div class="coverage-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Codegua</span>
-                </div>
-                <div class="coverage-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Olivar</span>
-                </div>
-                <div class="coverage-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Gultro</span>
-                </div>
-                <div class="coverage-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Los Lirios</span>
-                </div>
-                <div class="coverage-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <span>Graneros</span>
-                </div>
-            </div>
-
-            <div class="process-actions">
+            <div class="alma-coverage-finder">
+  <div><span class="eyebrow">CERCA DE TU CELEBRACIÓN</span><h3>Busca la comuna de tu evento</h3><p>Consulta juegos, requisitos de montaje y traslado desde Machalí. Confirmamos disponibilidad y costo antes de reservar.</p></div>
+  <div><label for="comuna-busqueda">Tu comuna en O’Higgins</label><input type="search" id="comuna-busqueda" placeholder="Ej. Machalí, Rengo o Santa Cruz" autocomplete="off" aria-controls="comunas-directorio"><p id="comuna-resultados" role="status" aria-live="polite"></p></div>
+  <details id="comunas-desplegable"><summary>Ver las 33 comunas de O’Higgins</summary><ul id="comunas-directorio"><li><a href="juegos-inflables-chimbarongo.html">Chimbarongo</a></li>
+<li><a href="juegos-inflables-chepica.html">Chépica</a></li>
+<li><a href="juegos-inflables-codegua.html">Codegua</a></li>
+<li><a href="juegos-inflables-coinco.html">Coinco</a></li>
+<li><a href="juegos-inflables-coltauco.html">Coltauco</a></li>
+<li><a href="juegos-inflables-donihue.html">Doñihue</a></li>
+<li><a href="juegos-inflables-graneros.html">Graneros</a></li>
+<li><a href="juegos-inflables-la-estrella.html">La Estrella</a></li>
+<li><a href="juegos-inflables-las-cabras.html">Las Cabras</a></li>
+<li><a href="juegos-inflables-litueche.html">Litueche</a></li>
+<li><a href="juegos-inflables-lolol.html">Lolol</a></li>
+<li><a href="juegos-inflables-machali.html">Machalí</a></li>
+<li><a href="juegos-inflables-malloa.html">Malloa</a></li>
+<li><a href="juegos-inflables-marchigue.html">Marchigüe</a></li>
+<li><a href="juegos-inflables-mostazal.html">Mostazal</a></li>
+<li><a href="juegos-inflables-nancagua.html">Nancagua</a></li>
+<li><a href="juegos-inflables-navidad.html">Navidad</a></li>
+<li><a href="juegos-inflables-olivar.html">Olivar</a></li>
+<li><a href="juegos-inflables-palmilla.html">Palmilla</a></li>
+<li><a href="juegos-inflables-paredones.html">Paredones</a></li>
+<li><a href="juegos-inflables-peralillo.html">Peralillo</a></li>
+<li><a href="juegos-inflables-peumo.html">Peumo</a></li>
+<li><a href="juegos-inflables-pichidegua.html">Pichidegua</a></li>
+<li><a href="juegos-inflables-pichilemu.html">Pichilemu</a></li>
+<li><a href="juegos-inflables-placilla.html">Placilla</a></li>
+<li><a href="juegos-inflables-pumanque.html">Pumanque</a></li>
+<li><a href="juegos-inflables-quinta-de-tilcoco.html">Quinta de Tilcoco</a></li>
+<li><a href="juegos-inflables-rancagua.html">Rancagua</a></li>
+<li><a href="juegos-inflables-rengo.html">Rengo</a></li>
+<li><a href="juegos-inflables-requinoa.html">Requínoa</a></li>
+<li><a href="juegos-inflables-san-fernando.html">San Fernando</a></li>
+<li><a href="juegos-inflables-san-vicente.html">San Vicente de Tagua Tagua</a></li>
+<li><a href="juegos-inflables-santa-cruz.html">Santa Cruz</a></li></ul></details>
+</div>
+<div class="process-actions">
                 <a href="juegos-inflables-ohiggins.html" class="btn btn-secondary">Ver cobertura en O’Higgins</a>
                 <a href="juegos-inflables-santiago-oriente.html" class="btn btn-secondary">Consultar por Las Condes y Santiago Oriente</a>
             </div>
@@ -2609,7 +2626,7 @@
     <!-- CATÁLOGO EDITABLE & MOTOR DINÁMICO & PROMOCIONES -->
     <script src="catalogo-datos.js?v=20261122-sets04"></script>
     <script src="promociones.js?v=20261107-6h01"></script>
-    <script src="catalogo.js?v=20261122-horarios07"></script>
+    <script src="catalogo.js?v=20261203-busqueda02"></script>
     <script src="horarios.js?v=20261122-horarios07"></script>
     <script src="cotizador.js?v=20261122-horarios07"></script>
     <script src="faq-accordion.js?v=20261107-02"></script>
@@ -2985,7 +3002,7 @@
                     <input id="pilot-date" name="fecha" type="date" required autofocus>
                 </label>
                 <label for="pilot-commune">Comuna
-                    <input id="pilot-commune" name="comuna" type="text" placeholder="Ej. Machalí" maxlength="70" required>
+                    <input id="pilot-commune" name="comuna" type="text" list="comunas-cotizacion" placeholder="Ej. Machalí" maxlength="70" required>
                 </label>
                 <label for="pilot-time">Hora de inicio (opcional)
                     <input id="pilot-time" name="hora" type="time" aria-describedby="pilot-horario-ayuda">
@@ -3043,6 +3060,7 @@
         });
     </script>
 <script src="/medicion-consultas.js?v=20261119-fichas01" defer></script>
+<datalist id="comunas-cotizacion"><option value="Chimbarongo">Chimbarongo</option><option value="Chépica">Chépica</option><option value="Codegua">Codegua</option><option value="Coinco">Coinco</option><option value="Coltauco">Coltauco</option><option value="Doñihue">Doñihue</option><option value="Graneros">Graneros</option><option value="La Estrella">La Estrella</option><option value="Las Cabras">Las Cabras</option><option value="Litueche">Litueche</option><option value="Lolol">Lolol</option><option value="Machalí" selected>Machalí (Traslado gratis con Sets)</option><option value="Malloa">Malloa</option><option value="Marchigüe">Marchigüe</option><option value="Mostazal">Mostazal</option><option value="Nancagua">Nancagua</option><option value="Navidad">Navidad</option><option value="Olivar">Olivar</option><option value="Palmilla">Palmilla</option><option value="Paredones">Paredones</option><option value="Peralillo">Peralillo</option><option value="Peumo">Peumo</option><option value="Pichidegua">Pichidegua</option><option value="Pichilemu">Pichilemu</option><option value="Placilla">Placilla</option><option value="Pumanque">Pumanque</option><option value="Quinta de Tilcoco">Quinta de Tilcoco</option><option value="Rancagua">Rancagua (Traslado gratis con Sets)</option><option value="Rengo">Rengo</option><option value="Requínoa">Requínoa</option><option value="San Fernando">San Fernando</option><option value="San Vicente de Tagua Tagua">San Vicente de Tagua Tagua</option><option value="Santa Cruz">Santa Cruz</option><option value="Las Condes">Las Condes</option></datalist>
 </body>
 <!-- FORCE UPDATE: 2025-01-15-22-35-00 -->
 </html>

@@ -13,6 +13,10 @@
 
     let currentCategory = 'todos';
     let currentSpace = 'todos';
+    let currentSearch = '';
+    let modalTrigger;
+    let previousOverflow;
+    const normalizar = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
     // Formateador de moneda chilena
     function formatearPrecio(valor, precioDesde = false) {
@@ -84,15 +88,19 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
             const matchCat = (currentCategory === 'todos' || p.categoria === currentCategory);
             const itemSpace = p.tamanoEspacio || 'compacto';
             const matchSpace = (currentSpace === 'todos' || itemSpace === currentSpace);
-            return matchCat && matchSpace;
+            const matchSearch = normalizar([p.nombre, p.categoriaNombre, p.resumen].join(' ')).includes(currentSearch);
+            return matchCat && matchSpace && matchSearch;
         });
+
+        const resultado = document.getElementById('catalogo-resultados');
+        if (resultado) resultado.textContent = `${productos.length} ${productos.length === 1 ? 'opción encontrada' : 'opciones encontradas'} · Traslado por confirmar`;
 
         if (productos.length === 0) {
             contenedor.innerHTML = `
                 <div class="catalogo-empty" style="padding: 3.5rem 1.5rem; text-align: center; grid-column: 1 / -1; background: #faf8f9; border-radius: 20px; border: 1px dashed #e2d5dc;">
                     <i class="fas fa-ruler-combined" style="font-size: 2.5rem; color: #ff6b9d; margin-bottom: 1rem; opacity: 0.7;"></i>
-                    <h3 style="color: #2d2926; margin-bottom: 0.5rem; font-size: 1.25rem;">No hay juegos para este espacio en esta categoría</h3>
-                    <p style="color: #666; max-width: 480px; margin: 0 auto 1.5rem auto; font-size: 0.95rem;">Prueba seleccionando <strong>"Todos los tamaños"</strong> o cambia de categoría para ver todos los sets disponibles.</p>
+                    <h3 style="color: #2d2926; margin-bottom: 0.5rem; font-size: 1.25rem;">No encontramos juegos con esta búsqueda</h3>
+                    <p style="color: #666; max-width: 480px; margin: 0 auto 1.5rem auto; font-size: 0.95rem;">Prueba seleccionando <strong>"Todos los tamaños"</strong> o borra tu búsqueda para ver más opciones.</p>
                     <button type="button" class="btn btn-secondary" onclick="window.restablecerFiltrosCatalogo()" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.25rem; font-size: 0.9rem; cursor: pointer;">
                         <i class="fas fa-rotate-left"></i> Restablecer filtros
                     </button>
@@ -118,14 +126,14 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
 
             return `
                 <article class="catalogo-card ${p.destacado ? 'destacado' : ''}" data-id="${p.id}" style="animation-delay: ${index * 0.05}s">
-                    <div class="catalogo-card-media" onclick="window.abrirModalDetalles('${p.id}')" title="Click para ver fotos y medidas">
+                    <button type="button" class="catalogo-card-media" aria-label="Ver fotos y medidas de ${altImagen(p)}" onclick="window.abrirModalDetalles('${p.id}')" title="Click para ver fotos y medidas">
                         ${badgeHtml}
                         <img src="${p.imagen}" alt="${altImagen(p)}" class="loaded" loading="lazy" decoding="async" onerror="this.src='imagenes/logo-alma-kids-marca.jpeg'">
-                        <div class="catalogo-card-zoom-hint">
+                        <span class="catalogo-card-zoom-hint">
                             <i class="fas fa-expand" aria-hidden="true"></i>
                             <span>Ver medidas y detalles</span>
-                        </div>
-                    </div>
+                        </span>
+                    </button>
 
                     <div class="catalogo-card-body">
                         <div class="catalogo-card-header">
@@ -174,10 +182,15 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
 
     // Configurar botones de filtro por categoría y espacio
     function initFiltros() {
+        document.getElementById('catalogo-busqueda')?.addEventListener('input', event => {
+            currentSearch = normalizar(event.target.value);
+            renderizarCatalogo();
+        });
         const botones = document.querySelectorAll('.catalogo-filter-btn');
         botones.forEach(btn => {
             btn.addEventListener('click', () => {
-                botones.forEach(b => b.classList.remove('active'));
+                botones.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+                btn.setAttribute('aria-pressed', 'true');
                 btn.classList.add('active');
                 currentCategory = btn.getAttribute('data-filter') || 'todos';
                 renderizarCatalogo();
@@ -187,7 +200,8 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
         const spacePills = document.querySelectorAll('.space-pill-btn');
         spacePills.forEach(pill => {
             pill.addEventListener('click', () => {
-                spacePills.forEach(p => p.classList.remove('active'));
+                spacePills.forEach(p => { p.classList.remove('active'); p.setAttribute('aria-pressed', 'false'); });
+                pill.setAttribute('aria-pressed', 'true');
                 pill.classList.add('active');
                 currentSpace = pill.getAttribute('data-space') || 'todos';
                 renderizarCatalogo();
@@ -199,11 +213,16 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
     window.restablecerFiltrosCatalogo = function() {
         currentCategory = 'todos';
         currentSpace = 'todos';
+        currentSearch = '';
+        const search = document.getElementById('catalogo-busqueda');
+        if (search) search.value = '';
         document.querySelectorAll('.catalogo-filter-btn').forEach((b, i) => {
             b.classList.toggle('active', i === 0);
+            b.setAttribute('aria-pressed', String(i === 0));
         });
         document.querySelectorAll('.space-pill-btn').forEach((b, i) => {
             b.classList.toggle('active', i === 0);
+            b.setAttribute('aria-pressed', String(i === 0));
         });
         renderizarCatalogo();
     };
@@ -213,6 +232,8 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
         const productos = (window.CATALOGO_PRODUCTOS || (typeof CATALOGO_PRODUCTOS !== 'undefined' ? CATALOGO_PRODUCTOS : []));
         const producto = productos.find(p => p.id === id);
         if (!producto) return;
+        modalTrigger = document.activeElement;
+        previousOverflow = document.body.style.overflow;
 
         const modal = document.getElementById('catalogo-modal') || crearModalEstructura();
         const precioFmt = formatearPrecio(producto.precio);
@@ -397,7 +418,12 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
         }
 
         modal.classList.add('active');
+        modal.querySelector('.catalogo-modal-dialog').setAttribute('aria-label', `Detalles de ${producto.nombre}`);
         document.body.style.overflow = 'hidden';
+        modal.querySelector('.catalogo-modal-close').focus();
+        requestAnimationFrame(() => {
+            if (modal.classList.contains('active')) modal.querySelector('.catalogo-modal-close').focus();
+        });
     };
 
     window.cerrarModalDetalles = function() {
@@ -405,7 +431,8 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
         const modal = document.getElementById('catalogo-modal');
         if (modal) {
             modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow = previousOverflow || '';
+            if (modalTrigger?.isConnected) modalTrigger.focus();
         }
     };
 
@@ -417,7 +444,7 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
         modal.id = 'catalogo-modal';
         modal.className = 'catalogo-modal-overlay';
         modal.innerHTML = `
-            <div class="catalogo-modal-dialog">
+            <div class="catalogo-modal-dialog" role="dialog" aria-modal="true" aria-label="Detalles del juego">
                 <button type="button" class="catalogo-modal-close" onclick="window.cerrarModalDetalles()" aria-label="Cerrar ventana">
                     <i class="fas fa-times"></i>
                 </button>
@@ -433,9 +460,16 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
             }
         });
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
+        modal.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('active')) return;
+            if (e.key === 'Escape') {
+                e.stopPropagation();
                 window.cerrarModalDetalles();
+            } else if (e.key === 'Tab') {
+                const controls = [...modal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex="0"]')].filter(element => element.offsetParent !== null);
+                const first = controls[0], last = controls[controls.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
             }
         });
 
