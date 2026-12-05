@@ -25,8 +25,8 @@
       ...(get('detalles') ? [`Espacio y detalles: ${get('detalles')}`] : []), '',
       'Quisiera conocer la propuesta por cantidad de niños, juegos, traslado y valor neto, IVA y total. Sujeto a disponibilidad y revisión del lugar.'
     ].join('\n');
-    output.textContent = message;
-    link.href = 'https://wa.me/56969073306?text=' + encodeURIComponent(message);
+    output.textContent = window.almaFormatoWhatsApp?.(message) ?? message;
+    link.href = 'https://wa.me/56969073306?text=' + encodeURIComponent(window.almaFormatoWhatsApp?.(message) ?? message);
     result.hidden = false;
     document.getElementById('empresa-resumen-titulo').focus();
     result.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});

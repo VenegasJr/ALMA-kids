@@ -1,3 +1,4 @@
+import './whatsapp-mensajes.js';
 import {recomendarSets,incluyeInflable} from './ayuda-elegir.mjs';
 export const GROUP_LABELS={pequenos:'Principalmente de 0 a 2 años',preescolar:'Principalmente de 3 a 5 años',escolar:'Principalmente de 6 a 8 años',mixtas:'Distintas edades','por-confirmar':'Edades por confirmar'};
 export const PLACE_LABELS={interior:'Dentro de casa',salon:'En un salón',exterior:'Jardín o patio','por-definir':'Lugar por definir'};
@@ -17,5 +18,5 @@ export function ideaStory(product){
  return bits.length?bits.map((s,i)=>i?s:s.charAt(0).toUpperCase()+s.slice(1)).join(', ')+'.':'Una propuesta para compartir su día jugando.';
 }
 export function celebrationMessage(profile,product,money){
- return ['¡Hola, ALMA Kids! 🤍 Estoy preparando su cumpleaños y me gustaría que lo veamos juntos.',`Edad de quien celebra: ${ageLabel(profile.edadMeses)}.`,`Niños invitados, aproximadamente: ${profile.invitados}.`,`Edades del grupo: ${GROUP_LABELS[profile.grupo]}.`,`Lugar: ${PLACE_LABELS[profile.lugar]}.`,profile.presupuesto===99999999?'Presupuesto de juegos: por definir.':`Presupuesto para juegos: hasta ${money(profile.presupuesto)}.`,product?`Me interesa: ${product.nombre}. Valor de referencia: ${product.precioDesde?'desde ':''}${money(product.precio)}. ${product.duracion}.`:'Necesito orientación para elegir juegos para este grupo.','¿Podrían orientarme sobre las opciones para estas edades, los turnos, el espacio y el traslado?','Fecha y comuna: por confirmar.'].join('\n');
+ return globalThis.almaFormatoWhatsApp(['¡Hola, ALMA Kids! 🤍 Estoy preparando su cumpleaños y me gustaría que lo veamos juntos.',`Edad de quien celebra: ${ageLabel(profile.edadMeses)}.`,`Niños invitados, aproximadamente: ${profile.invitados}.`,`Edades del grupo: ${GROUP_LABELS[profile.grupo]}.`,`Lugar: ${PLACE_LABELS[profile.lugar]}.`,profile.presupuesto===99999999?'Presupuesto de juegos: por definir.':`Presupuesto para juegos: hasta ${money(profile.presupuesto)}.`,product?`Me interesa: ${product.nombre}. Valor de referencia: ${product.precioDesde?'desde ':''}${money(product.precio)}. ${product.duracion}.`:'Necesito orientación para elegir juegos para este grupo.','¿Podrían orientarme sobre las opciones para estas edades, los turnos, el espacio y el traslado?','Fecha y comuna: por confirmar.'].join('\n'));
 }

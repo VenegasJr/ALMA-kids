@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {spaceIssues} from '../visualizador/beta-20261205-r14/space-review.js';
-import {evaluateSpace,airInstallation} from '../visualizador/beta-20261205-r14/geometry.js';
+import {spaceIssues} from '../visualizador/beta-20261205-r15/space-review.js';
+import {evaluateSpace,airInstallation} from '../visualizador/beta-20261205-r15/geometry.js';
 const room={enabled:true,width:4,depth:4,height:2.5};
 const item={id:'juego',name:'Juego',size:[2,2,2],position:[0,0],rotation:0,visible:true};
 assert.equal(spaceIssues([item],room).length,0);assert.equal(spaceIssues([{...item,position:[4,0]}],{...room,enabled:false}).length,0);

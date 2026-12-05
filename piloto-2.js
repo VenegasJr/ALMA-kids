@@ -133,7 +133,7 @@
             promo.trim()
         ].filter(Boolean).join('\n');
         const link = new URL(whatsapp.href);
-        link.searchParams.set('text', message);
+        link.searchParams.set('text', window.almaFormatoWhatsApp?.(message) ?? message);
         window.almaRegistrarConsulta?.(selectedProduct?.id || 'general');
         window.open(link.href, '_blank', 'noopener,noreferrer');
         dialog.close();

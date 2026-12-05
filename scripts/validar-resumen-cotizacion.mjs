@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
-import {montagePrice,priceForMessage} from '../visualizador/beta-20261205-r14/pricing.js';
-import {ITEMS,MODELS} from '../visualizador/beta-20261205-r14/catalogo.js';
-import {PACKS,PERSONAL_DEFAULT,packItemIds,buildQuote} from '../visualizador/beta-20261205-r14/experience.js';
+import {montagePrice,priceForMessage} from '../visualizador/beta-20261205-r15/pricing.js';
+import {ITEMS,MODELS} from '../visualizador/beta-20261205-r15/catalogo.js';
+import {PACKS,PERSONAL_DEFAULT,packItemIds,buildQuote} from '../visualizador/beta-20261205-r15/experience.js';
 const context={window:{}};vm.runInNewContext(await fs.readFile(new URL('../catalogo-datos.js',import.meta.url),'utf8'),context);const products=JSON.parse(JSON.stringify(context.window.CATALOGO_PRODUCTOS));
 function fixture(packId,choice='grande'){
  const pack=PACKS[packId],personal={...PERSONAL_DEFAULT,piscina:pack.fixedPool||choice},ids=packItemIds(pack,personal),modelId=pack.model||'peque',tatami={columns:pack.columns,rows:pack.rows,palette:'rosa',thickness:.02};

@@ -211,7 +211,7 @@ Armé esta combinación en su cotizador web y quisiera consultar disponibilidad:
 
 ¿Tienen disponibilidad para esta fecha? ¡Muchas gracias! 💕`;
 
-            btnWsp.href = revision.valido ? `https://wa.me/56969073306?text=${encodeURIComponent(mensaje)}` : '#cotizadorHoraInput';
+            btnWsp.href = revision.valido ? `https://wa.me/56969073306?text=${encodeURIComponent(window.almaFormatoWhatsApp?.(mensaje) ?? mensaje)}` : '#cotizadorHoraInput';
         }
 
         btnWsp.addEventListener('click', event => {

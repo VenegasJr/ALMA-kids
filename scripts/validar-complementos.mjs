@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
-import {extrasQuote,normalizeExtras} from '../visualizador/beta-20261205-r14/extras.js';
-import {readDraft,writeDraft} from '../visualizador/beta-20261205-r14/draft.js';
-import {buildQuote} from '../visualizador/beta-20261205-r14/experience.js';
+import {extrasQuote,normalizeExtras} from '../visualizador/beta-20261205-r15/extras.js';
+import {readDraft,writeDraft} from '../visualizador/beta-20261205-r15/draft.js';
+import {buildQuote} from '../visualizador/beta-20261205-r15/experience.js';
 const ctx={window:{}};vm.runInNewContext(await fs.readFile(new URL('../catalogo-datos.js',import.meta.url),'utf8'),ctx);const products=JSON.parse(JSON.stringify(ctx.window.CATALOGO_PRODUCTOS));
 const base={status:'catalogue',price:100000},chosen={monitor:true,bubbles:true,litres:2};
 let r=extrasQuote('mini-play',chosen,products,base);assert.equal(r.subtotal,73000);assert.equal(r.from,true);assert.ok(r.message.includes('desde $173.000'));assert.equal(r.rows.length,3);

@@ -29,7 +29,8 @@
         event.preventDefault();
         target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
       });
-      await import('/empresas.js?v=20261119-02');
+      await import('/whatsapp-mensajes.js?v=20261205-01');
+      await import('/empresas.js?v=20261205-wsp01');
     } catch { fail(); }
   };
   window.addEventListener('hashchange', () => {

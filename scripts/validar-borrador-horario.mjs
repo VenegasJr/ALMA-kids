@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
-import {DRAFT_KEY,readDraft,writeDraft,normalizeDraft} from '../visualizador/beta-20261205-r14/draft.js';
-import {buildQuote} from '../visualizador/beta-20261205-r14/experience.js';
+import {DRAFT_KEY,readDraft,writeDraft,normalizeDraft} from '../visualizador/beta-20261205-r15/draft.js';
+import {buildQuote} from '../visualizador/beta-20261205-r15/experience.js';
 const context={window:{}};vm.runInNewContext(await fs.readFile(new URL('../horarios.js',import.meta.url),'utf8'),context);
 const {revisar}=context.window.ALMA_HORARIOS;
 assert.equal(revisar('16:00',4).valido,true);assert.equal(revisar('16:01',4).valido,false);

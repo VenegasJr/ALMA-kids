@@ -660,7 +660,7 @@ function requestQuote() {
     
     message += '\n¡Hola! Me interesa cotizar estos globos metalizados. ¿Podrían enviarme información de precios y disponibilidad?';
     
-    const whatsappUrl = `https://wa.me/56969073306?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/56969073306?text=${encodeURIComponent(window.almaFormatoWhatsApp?.(message) ?? message)}`;
     window.open(whatsappUrl, '_blank');
     
     // Analytics
@@ -1364,7 +1364,7 @@ function requestQuoteFromCalculator() {
     message += `\n*Total Estimado:* ${total}\n`;
     message += '\n¿Podrían confirmarme la disponibilidad y precio final?';
     
-    const whatsappUrl = `https://wa.me/56969073306?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/56969073306?text=${encodeURIComponent(window.almaFormatoWhatsApp?.(message) ?? message)}`;
     window.open(whatsappUrl, '_blank');
     
     closePriceCalculator();
@@ -1479,7 +1479,7 @@ function handleContactFormSubmit(e) {
     
     message += '\n¡Esperamos su respuesta! 🎈';
     
-    const whatsappUrl = `https://wa.me/56969073306?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/56969073306?text=${encodeURIComponent(window.almaFormatoWhatsApp?.(message) ?? message)}`;
     window.open(whatsappUrl, '_blank');
     
     showNotification('Formulario procesado. Te redirigimos a WhatsApp.', 'success');

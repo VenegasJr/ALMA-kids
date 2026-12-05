@@ -50,7 +50,7 @@
             if (opciones.tatami) lineas.push(`   🧩 Piso Tatami: *${opciones.tatami}*`);
             if (opciones.tipi) lineas.push(`   🏕️ Alfombra Tipi: *${opciones.tipi}*`);
             if (lineas.length > 0) {
-                personalizacionTexto = `\n\n🎨 *Mi personalización elegida (gratis):*\n${lineas.join('\n')}`;
+                personalizacionTexto = `\n\n🎨 *Personalización elegida:*\n${lineas.join('\n')}`;
             }
         }
 
@@ -65,7 +65,7 @@
 
 Me encantó su catálogo y quisiera cotizar el siguiente servicio:
 
-🎈 *${producto.nombre}*
+🎈 *Servicio:* ${producto.nombre}
 🏷️ Valor referencia: *${precioFmt}*
 ⏱️ Tiempo: *${producto.duracion}*${personalizacionTexto}${promoBloque ? '\n' + promoBloque : ''}
 
@@ -75,7 +75,7 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
 
 ¿Tienen disponibilidad para esa fecha? ¡Muchas gracias! 💕`;
 
-        return `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+        return `https://wa.me/${telefono}?text=${encodeURIComponent(window.almaFormatoWhatsApp?.(mensaje) ?? mensaje)}`;
     }
 
     // Renderizar las tarjetas de producto

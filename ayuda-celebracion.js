@@ -1,4 +1,4 @@
-import {celebrationProfile,celebrationIdeas,celebrationMessage,ideaStory,ageLabel,GROUP_LABELS,PLACE_LABELS} from './celebra-contenido.mjs';
+import {celebrationProfile,celebrationIdeas,celebrationMessage,ideaStory,ageLabel,GROUP_LABELS,PLACE_LABELS} from './celebra-contenido.mjs?v=20261205-wsp01';
 import {SETS_3D,setsActivos,recomendarSets,filasComparacion,incluyeInflable} from './ayuda-elegir.mjs';
 const $=id=>document.getElementById(id),products=window.CATALOGO_PRODUCTOS||[],sets=setsActivos(products);
 const money=value=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(value);

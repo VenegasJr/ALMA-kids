@@ -58,7 +58,7 @@ Quisiera consultar si tienen *disponibilidad de agenda* para la siguiente fecha:
 
 ¿Tienen juegos o sets disponibles para ese día? ¡Muchas gracias! 💕`;
 
-        window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(window.almaFormatoWhatsApp?.(mensaje) ?? mensaje)}`, '_blank');
     };
 
     if (document.readyState === 'loading') {
