@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+import {celebrationProfile,celebrationIdeas,celebrationMessage,ideaStory} from '../celebra-contenido.mjs';
+const ctx={window:{}};vm.runInNewContext(await fs.readFile(new URL('../catalogo-datos.js',import.meta.url),'utf8'),ctx);const products=JSON.parse(JSON.stringify(ctx.window.CATALOGO_PRODUCTOS));
+const profile=celebrationProfile({edadMeses:'24',invitados:'8',grupo:'mixtas',lugar:'salon',presupuesto:'130000'});
+const choices=celebrationIdeas(products,profile);assert.equal(choices.length,2);assert.ok(choices.every(p=>p.precio<=130000));assert.deepEqual(choices.map(p=>p.id),['pack-alma-mini-play','set-alma-active']);
+assert.throws(()=>celebrationProfile({...profile,invitados:0}));assert.throws(()=>celebrationProfile({...profile,invitados:3.5}));assert.throws(()=>celebrationProfile({...profile,grupo:'__proto__'}));assert.throws(()=>celebrationProfile({...profile,lugar:'unknown'}));assert.throws(()=>celebrationProfile({...profile,edadMeses:''}));
+assert.equal(celebrationIdeas(products,{...profile,edadMeses:84,presupuesto:210000}).length,1);assert.equal(celebrationIdeas(products,{...profile,edadMeses:96,presupuesto:210000}).length,0);
+const message=celebrationMessage(profile,choices[0],n=>'$'+n);assert.ok(message.includes('8'));assert.ok(message.includes('Distintas edades'));assert.ok(message.includes('En un salón'));assert.ok(message.includes('turnos'));assert.ok(message.includes('100000'));
+const noChoice=celebrationMessage({...profile,presupuesto:99999999},null,String);assert.ok(noChoice.includes('por definir'));assert.ok(!noChoice.includes('99999999'));
+assert.ok(!ideaStory(choices[0]).includes('castillo'));assert.ok(ideaStory(choices[0]).includes('motricidad'));assert.ok(ideaStory(choices[0]).includes('tipi'));
+assert.equal(celebrationIdeas(products.map(p=>({...p,activo:false})),profile).length,0);
+console.log('PASS: perfiles, salón/interior, presupuesto, propuestas de una/dos/sin opciones, grupos mixtos sin capacidad inventada, mensajes completos, relatos basados en inclusiones y sets pausados.');

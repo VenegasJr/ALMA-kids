@@ -93,7 +93,12 @@ export async function optimizeImages(){
     if(html.split(/<body\b/i)[1]!==before.split(/<body\b/i)[1])throw new Error('La optimización no debe alterar el contenido visible');
     if(html!==before){await fs.writeFile(file,html);summary.changedPages.push(relative);}
     let fragment=entry[1].replace(/\s*<image:image>[\s\S]*?<\/image:image>/g,'');
-    if(html!==before)fragment=/<lastmod>/.test(fragment)?fragment.replace(/<lastmod>[^<]+<\/lastmod>/,`<lastmod>${today}</lastmod>`):fragment+`<lastmod>${today}</lastmod>`;
+    if(html!==before){
+      // An image refresh must not roll back a newer content modification date.
+      const previousDate=fragment.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+      const modified=previousDate&&previousDate>today?previousDate:today;
+      fragment=/<lastmod>/.test(fragment)?fragment.replace(/<lastmod>[^<]+<\/lastmod>/,`<lastmod>${modified}</lastmod>`):fragment+`<lastmod>${modified}</lastmod>`;
+    }
     // One stable URL per photo; every listed photo is present in the initial HTML.
     for(const p of photos.slice(0,12)){fragment+=`<image:image><image:loc>${escape(p.url)}</image:loc></image:image>`;unique.add(p.url);summary.imageReferences++;}
     replacements.set(entry[0],'<url>'+fragment+'</url>');
