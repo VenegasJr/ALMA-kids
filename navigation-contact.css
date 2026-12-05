@@ -1,0 +1,27 @@
+/* Navigation panels live outside the blurred header to avoid clipped fixed layers. */
+#mobileMenu{display:none!important;position:fixed!important;inset:12px 12px auto auto!important;width:min(360px,calc(100vw - 24px))!important;height:auto!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;padding:64px 16px 20px!important;margin:0!important;transform:none!important;opacity:1!important;visibility:visible!important;z-index:100010!important;background:#eff6f3!important;border:1px solid #fff!important;border-radius:24px!important;box-shadow:0 18px 60px #163d4040!important;box-sizing:border-box!important;backdrop-filter:none!important}
+#mobileMenu.active{display:block!important}
+#mobileMenu .mobile-nav{position:static!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:4px!important;inset:auto!important;transform:none!important;width:100%!important;height:auto!important;padding:0!important;margin:0!important}
+#mobileMenu .mobile-link{position:static!important;display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;min-height:46px!important;padding:11px 14px!important;margin:0!important;box-sizing:border-box!important;border-radius:12px!important;color:#214d47!important;background:transparent!important;font-size:1rem!important;line-height:1.4!important;text-align:left!important;transform:none!important;opacity:1!important}
+#mobileMenu .mobile-link:hover,#mobileMenu .mobile-link:focus-visible{background:#dcece4!important;color:#123e38!important}
+#mobileMenu .mobile-menu-close{position:absolute!important;inset:12px 12px auto auto!important;display:grid!important;place-items:center!important;width:44px!important;height:44px!important;padding:0!important;border:1px solid #c7dcd4!important;border-radius:50%!important;background:#fff!important;color:#214d47!important;font-size:24px!important}
+#mobileMenuOverlay{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;z-index:100009!important;background:#14383466!important;backdrop-filter:none!important}
+#mobileMenuOverlay:not(.active){display:none!important}
+#mobileMenuOverlay.active{display:block!important}
+.header .navbar-toggler-icon{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;width:24px!important;height:24px!important}
+.header .navbar-toggler-icon span{position:static!important;display:block!important;width:24px!important;height:2px!important;margin:0!important;transform:none!important;background:#214d47!important}
+.header .navbar-toggler-icon span:empty{min-height:2px!important}
+/* Restore the original round pink contact control on desktop and mobile. */
+#fabContainer{display:flex!important;right:max(20px,env(safe-area-inset-right))!important;bottom:max(20px,env(safe-area-inset-bottom))!important}
+.alma-glass-pilot #fabMainBtn{background:#e91e63!important;color:#fff!important}
+.alma-glass-pilot #fabMainBtn:hover{background:#d81b60!important}
+body.menu-open #fabContainer,body:has(#catalogo-modal.active) #fabContainer,body:has(dialog[open]) #fabContainer{display:none!important}
+.alma-glass-pilot .feedback-anchor{bottom:88px!important;right:16px!important;z-index:8999!important}
+.alma-glass-pilot .scroll-to-top{left:16px!important;right:auto!important;bottom:18px!important;z-index:8998!important}
+@media(max-width:1080px){.header .header-mobile-buttons{display:flex!important}.header .mobile-menu-toggle{display:grid!important;place-items:center!important;min-width:44px!important;min-height:44px!important}}
+@media(max-width:768px){.mobile-float-buttons{display:none!important}.alma-glass-pilot .feedback-anchor{display:none!important}}
+@media(prefers-reduced-motion:reduce){#mobileMenu,#fabContainer *{animation:none!important;transition:none!important}}
+#mobileMenu,#mobileMenu *{animation:none!important;transition:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#mobileMenu .mobile-nav{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.menu-open #fabContainer *{visibility:hidden!important;pointer-events:none!important}
+body.menu-open #fabContainer{display:none!important}
