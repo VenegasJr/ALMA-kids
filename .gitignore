@@ -52,3 +52,9 @@ yarn.lock
 # 4. Actualiza ai-chat-config.js con la nueva key
 # 
 # ============================================
+
+# Generated deployment and local secrets
+/dist/
+.env
+.env.*
+!.env.example
