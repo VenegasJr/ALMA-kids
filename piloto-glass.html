@@ -1311,7 +1311,7 @@
     }
   ]
 }</script>
-<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="piloto-glass.css?v=20261205-fotos07"><link rel="stylesheet" href="navigation-contact.css?v=20261205-nav02"><script src="/whatsapp-mensajes.js?v=20261205-01" defer></script></head>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="piloto-glass.css?v=20261206-evento01"><link rel="stylesheet" href="navigation-contact.css?v=20261205-nav02"><script src="/whatsapp-mensajes.js?v=20261205-01" defer></script></head>
 <body class="alma-glass-pilot">
     <a class="skip-link" href="#main-content">Saltar al contenido</a>
     <!-- Scroll Progress Bar -->
@@ -1401,7 +1401,7 @@
             <a class="btn btn-primary" data-pilot-quote href="https://wa.me/56969073306?text=Hola%20ALMA%20Kids.%20Quiero%20cotizar%20un%20servicio%20y%20enviar%20las%20fotograf%C3%ADas%20del%20espacio." target="_blank" rel="noopener noreferrer">
               <i class="fab fa-whatsapp" aria-hidden="true"></i> Cotizar por WhatsApp
             </a>
-            <a class="btn btn-secondary" id="pilot-see-games" href="#destacados">Ver juegos y precios</a>
+            <a class="btn btn-secondary" id="pilot-see-games" href="#catalogo">Ver juegos y precios</a>
             <a class="beta-visualizer-entry" id="open-visualizer-beta" href="/visualizador/"><span>Arma tu espacio en 3D</span><span class="beta-entry-badge">Modo beta</span></a>
             <a class="decide-entry" href="#elige-tu-set">Diseñemos su cumpleaños</a>
           </div>
@@ -2647,9 +2647,9 @@
     <script src="catalogo.js?v=20261205-wsp01"></script>
     <script src="horarios.js?v=20261122-horarios07"></script>
     <script src="cotizador.js?v=20261205-wsp01"></script>
-    <script src="faq-accordion.js?v=20261205-wsp01"></script>
+    <script src="faq-accordion.js?v=20261206-evento01"></script>
     <!-- PILOTO 2: LÓGICA DE DESTACADOS Y DIALOG DE COTIZACIÓN -->
-    <script src="piloto-2.js?v=20261205-wsp01" defer></script>
+    <script src="piloto-2.js?v=20261206-evento01" defer></script>
     <script src="floating-action-button.js?v=20261205-nav02" defer></script>
     <!-- MODERN FEATURES 2025 -->
     <script src="modern-features.js" defer></script>
@@ -3014,7 +3014,8 @@
             <h2 id="pilot-quote-title">Consulta disponibilidad</h2>
             <p class="pilot-quote-product" hidden></p>
             <p class="pilot-quote-extra" hidden></p>
-            <p id="pilot-quote-help">Completa la fecha y comuna. Puedes indicar el horario para dejar tu consulta lista en WhatsApp.</p>
+            <p id="pilot-quote-help">Cuéntanos dónde será. Si ya tienes fecha y horario, los dejamos listos para tu consulta en WhatsApp.</p>
+            <label class="event-date-unknown" for="pilot-date-unknown"><input type="checkbox" id="pilot-date-unknown"> Aún no tengo fecha definida</label>
             <div class="pilot-quote-fields">
                 <label for="pilot-date">Fecha del evento
                     <input id="pilot-date" name="fecha" type="date" required autofocus>
@@ -3033,6 +3034,7 @@
                     </select>
                 </label>
             </div>
+            <p class="event-reuse-help">Usamos la fecha, comuna y hora que indiques mientras eliges en esta pestaña. <button type="button" id="event-data-clear">Borrar mis datos del evento</button></p><p id="event-data-status" role="status" class="event-reuse-help"></p>
             <p id="pilot-horario-ayuda" class="pilot-quote-note" role="status" aria-live="polite"></p>
             <p class="pilot-quote-note">Si tienes fotos y medidas del espacio, puedes agregarlas al chat.</p>
             <button type="submit" class="pilot-quote-button">Abrir WhatsApp</button>
@@ -3079,6 +3081,6 @@
     </script>
 <script src="/medicion-consultas.js?v=20261119-fichas01" defer></script>
 <datalist id="comunas-cotizacion"><option value="Chimbarongo">Chimbarongo</option><option value="Chépica">Chépica</option><option value="Codegua">Codegua</option><option value="Coinco">Coinco</option><option value="Coltauco">Coltauco</option><option value="Doñihue">Doñihue</option><option value="Graneros">Graneros</option><option value="La Estrella">La Estrella</option><option value="Las Cabras">Las Cabras</option><option value="Litueche">Litueche</option><option value="Lolol">Lolol</option><option value="Machalí" selected>Machalí (Traslado gratis con Sets)</option><option value="Malloa">Malloa</option><option value="Marchigüe">Marchigüe</option><option value="Mostazal">Mostazal</option><option value="Nancagua">Nancagua</option><option value="Navidad">Navidad</option><option value="Olivar">Olivar</option><option value="Palmilla">Palmilla</option><option value="Paredones">Paredones</option><option value="Peralillo">Peralillo</option><option value="Peumo">Peumo</option><option value="Pichidegua">Pichidegua</option><option value="Pichilemu">Pichilemu</option><option value="Placilla">Placilla</option><option value="Pumanque">Pumanque</option><option value="Quinta de Tilcoco">Quinta de Tilcoco</option><option value="Rancagua">Rancagua (Traslado gratis con Sets)</option><option value="Rengo">Rengo</option><option value="Requínoa">Requínoa</option><option value="San Fernando">San Fernando</option><option value="San Vicente de Tagua Tagua">San Vicente de Tagua Tagua</option><option value="Santa Cruz">Santa Cruz</option><option value="Las Condes">Las Condes</option></datalist>
-<script src="piloto-glass-media.js?v=20261205-2" defer></script><script src="navigation-contact.js?v=20261205-nav02" defer></script></body>
+<script src="piloto-glass-media.js?v=20261205-2" defer></script><script src="navigation-contact.js?v=20261205-nav02" defer></script><script src="datos-evento.js?v=20261206-01" defer></script></body>
 <!-- FORCE UPDATE: 2025-01-15-22-35-00 -->
 </html>

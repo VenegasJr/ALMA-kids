@@ -83,6 +83,7 @@ const pilotWindow={CATALOGO_PRODUCTOS:catalog,open:url=>opened.push(url),obtener
 vm.runInNewContext(await read('horarios.js'),{window:pilotWindow});
 vm.runInNewContext(await read('piloto-2.js'),{window:pilotWindow,document:doc,Intl,Date,URL});
 const choose=id=>listeners.click({button:0,target:{closest:()=>({dataset:{catalogoCotizar:id}})},preventDefault(){}});
+assert.equal(get('pilot-see-games').href,'#catalogo');
 const submit=()=>form.listeners.submit({preventDefault(){}});
 choose('set-duo');assert.equal(get('pilot-pool-field').hidden,false);submit();
 let message=new URL(opened.at(-1)).searchParams.get('text');
@@ -116,4 +117,9 @@ assert.equal(e.cotizadorHoraInput.max,'16:00','Un monitor de 4 horas amplía la 
 e.cotizadorHoraInput.value='';sim.recalculate();assert(e.cotizadorBtnWsp.href.startsWith('https://wa.me/'));
 assert(!pilotWindow.ALMA_HORARIOS.revisar('23:00',3).valido);
 assert(!pilotWindow.ALMA_HORARIOS.revisar('25:00',3).valido);
+get('pilot-date-unknown').checked=true;form.elements.fecha.value='';form.elements.hora.value='14:00';form.elements.comuna.value='Rancagua';
+choose('supervision-monitor');submit();
+message=new URL(opened.at(-1)).searchParams.get('text');
+assert.ok(message.includes('Fecha: Por confirmar'),'Permitir consultas sin fecha definida');
+assert.ok(message.includes('Desde $45.000'),'Conservar el precio desde del monitor');
 console.log('Cotizaciones verificadas: precios del catálogo, totales, fecha, hora, comuna, elección DÚO, campos opcionales y ausencia de datos de prueba enviados.');

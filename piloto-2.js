@@ -36,7 +36,7 @@
 
     if (grid.childElementCount) {
         section.hidden = false;
-        document.getElementById('pilot-see-games').href = '#destacados';
+        document.getElementById('pilot-see-games').href = '#catalogo';
     }
 
     const dialog = document.getElementById('pilot-quote-dialog');
@@ -89,7 +89,7 @@
         event.preventDefault();
         const priceLabel = selectedProduct?.etiquetaPrecio;
         productLabel.textContent = selectedProduct
-            ? `${selectedProduct.nombre} · ${priceLabel ? priceLabel + ': ' : ''}${price.format(selectedProduct.precio)}`
+            ? `${selectedProduct.nombre} · ${priceLabel ? priceLabel + ': ' : ''}${selectedProduct.precioDesde ? 'Desde ' : ''}${price.format(selectedProduct.precio)}`
             : '';
         productLabel.hidden = !selectedProduct;
         const extra = selectedProduct?.suplemento;
@@ -113,11 +113,11 @@
         }
 
         if (!revisarHorario()) { startTime.reportValidity(); return; }
-        const eventDate = date.value.split('-').reverse().join('/');
+        const eventDate = document.getElementById('pilot-date-unknown')?.checked ? 'Por confirmar' : date.value.split('-').reverse().join('/') || 'Por confirmar';
         const priceLabel = selectedProduct?.etiquetaPrecio?.toLowerCase() || 'valor de referencia';
         const extra = selectedProduct?.suplemento;
         const service = selectedProduct
-            ? `Quiero cotizar ${selectedProduct.nombre} (${priceLabel}: ${price.format(selectedProduct.precio)}; ${selectedProduct.duracion}).`
+            ? `Quiero cotizar ${selectedProduct.nombre} (${priceLabel}: ${selectedProduct.precioDesde ? 'Desde ' : ''}${price.format(selectedProduct.precio)}; ${selectedProduct.duracion}).`
             : 'Quiero cotizar juegos para mi celebración.';
         const personalizacion = window.obtenerPersonalizacionModal?.(selectedProduct?.id) || '';
         const promo = window.obtenerPromoParaWhatsApp?.() || '';

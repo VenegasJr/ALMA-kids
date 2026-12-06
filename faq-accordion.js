@@ -44,6 +44,15 @@
         const inputFecha = document.getElementById('quickCheckFecha');
         const selectComuna = document.getElementById('quickCheckComuna');
         const telefono = '56969073306';
+        if (inputFecha) {
+            inputFecha.required = true;
+            inputFecha.min = new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Santiago'}).format(new Date());
+            if (!inputFecha.reportValidity()) return;
+        }
+        if (selectComuna) {
+            selectComuna.required = true;
+            if (!selectComuna.reportValidity()) return;
+        }
 
         const fechaVal = (inputFecha && inputFecha.value) ? inputFecha.value : 'próximamente';
         const comunaVal = (selectComuna && selectComuna.value) ? selectComuna.value : 'Machalí';

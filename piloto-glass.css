@@ -35,3 +35,6 @@ body.alma-glass-pilot{--ak-bg-warm:#eef4f2;--ak-bg-soft:#e3eeeb;--ak-bg-card:#ff
 
 /* Keep the new garden photo visible in full, including the pool and castle. */
 .empresa-preview img.empresa-preview-montaje{height:auto;aspect-ratio:1175/1342;object-fit:contain}
+
+/* Keep the quote short, readable and usable before a date is chosen. */
+.pilot-quote-dialog .event-date-unknown{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:1rem;color:#244c46}.pilot-quote-dialog .event-date-unknown input{width:19px;height:19px;accent-color:#b8326b}.pilot-quote-dialog .event-reuse-help{font-size:.875rem;line-height:1.6;color:#49675f}.pilot-quote-dialog #event-data-clear{font:inherit;color:#8e305b;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}.pilot-quote-dialog input:disabled{opacity:.6;background:#edf1ee}
