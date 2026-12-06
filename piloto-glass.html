@@ -161,7 +161,7 @@
   <link rel="stylesheet" href="empresas.css?v=20261119-01">
 <link rel="stylesheet" href="visualizador-beta-entry.css?v=20261120-r3">
 <link rel="stylesheet" href="resenas-google-20261121.css">
-<link rel="stylesheet" href="mejoras-diciembre.css?v=20261203-2">
+<link rel="stylesheet" href="mejoras-diciembre.css?v=20261206-precio01">
 <script src="mejoras-diciembre.js?v=20261203-1" defer></script>
 <link rel="stylesheet" href="ayuda-celebracion.css?v=20261205-2">
 <script type="module" src="ayuda-celebracion.js?v=20261205-wsp01"></script>
@@ -1650,6 +1650,17 @@
   <div><input type="search" id="catalogo-busqueda" placeholder="Ej. piscina, castillo o burbujas" autocomplete="off" aria-controls="catalogo-grid" aria-describedby="catalogo-resultados"><p id="catalogo-resultados" role="status" aria-live="polite"></p></div>
 </div>
 
+
+<details class="alma-catalog-price">
+  <summary>Afinar por precio</summary>
+  <div class="alma-catalog-price-controls">
+    <div><label for="catalogo-presupuesto">Valor de arriendo de referencia</label><select id="catalogo-presupuesto" aria-controls="catalogo-grid" aria-describedby="catalogo-precio-ayuda"><option value="0">Todos los precios</option><option value="75000">Hasta $75.000</option><option value="120000">Hasta $120.000</option><option value="160000">Hasta $160.000</option><option value="210000">Hasta $210.000</option></select></div>
+    <div><label for="catalogo-orden">Ordenar opciones</label><select id="catalogo-orden" aria-controls="catalogo-grid"><option value="recomendado">Orden original del catálogo</option><option value="menor">Menor precio primero</option><option value="mayor">Mayor precio primero</option></select></div>
+    <button type="button" id="catalogo-limpiar">Restablecer filtros</button>
+  </div>
+  <p id="catalogo-precio-ayuda">El filtro considera el valor publicado de cada servicio. En opciones «Desde», usa su precio inicial; el valor final puede ser mayor. Traslado y extras se cotizan aparte. No corresponde al total del evento.</p>
+</details>
+
             <!-- Filtros interactivos por Categoría -->
             <div class="catalogo-filters" role="group" aria-label="Filtro de productos">
                 <button type="button" class="catalogo-filter-btn active" data-filter="todos">
@@ -2644,7 +2655,7 @@
     <!-- CATÁLOGO EDITABLE & MOTOR DINÁMICO & PROMOCIONES -->
     <script src="catalogo-datos.js?v=20261205-burbujas06"></script>
     <script src="promociones.js?v=20261107-6h01"></script>
-    <script src="catalogo.js?v=20261205-wsp01"></script>
+    <script src="catalogo.js?v=20261206-precio01"></script>
     <script src="horarios.js?v=20261122-horarios07"></script>
     <script src="cotizador.js?v=20261205-wsp01"></script>
     <script src="faq-accordion.js?v=20261206-evento01"></script>

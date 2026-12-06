@@ -23,3 +23,15 @@ button.catalogo-card-media{display:block;width:100%;padding:0;border:0;text-alig
 .catalogo-filter-btn{margin:0!important;flex:0 1 auto!important;min-height:44px}
 @media(max-width:767px){.alma-catalog-search,.alma-coverage-finder{grid-template-columns:1fr;border-radius:18px;gap:1rem}.home-hero-v2-copy h1{max-width:23ch;margin-inline:auto;font-size:clamp(1.85rem,7vw,2.6rem)!important}.home-hero-v2-actions .btn{width:100%;justify-content:center}.alma-catalog-search{margin:1.25rem 0}#comunas-directorio{grid-template-columns:repeat(2,minmax(0,1fr))}.alma-coverage-finder details{grid-column:1}}
 @media(prefers-reduced-motion:reduce){.catalogo-card,.catalogo-card img,.home-hero-v2-media img{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Precio: controles opcionales, compatibles con el catálogo y sus filtros. */
+.alma-catalog-price{margin:0 0 1.5rem;border:1px solid #b5cec7;border-radius:18px;background:#fffffff0;color:#234c47;padding:1rem 1.25rem;text-align:left}
+.alma-catalog-price summary{font-weight:700;cursor:pointer;padding:.3rem 0;min-height:32px}
+.alma-catalog-price-controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin:1rem 0}
+.alma-catalog-price-controls>div{flex:1 1 240px;min-width:0}
+.alma-catalog-price label{display:block;font-weight:600;margin-bottom:.5rem}
+.alma-catalog-price select,.alma-catalog-price button{width:100%;min-height:48px;border:1px solid #90b1a8;border-radius:12px;background:#fff;color:#234c47;font:inherit;padding:.65rem .8rem}
+.alma-catalog-price button{width:auto;background:#fbeaf1;color:#7a2851;border-color:#d7a9be;cursor:pointer}
+.alma-catalog-price p{font-size:.94rem;line-height:1.65;margin:0;color:#49635d}
+.alma-catalog-price :is(summary,select,button):focus-visible{outline:3px solid #a53968;outline-offset:4px}
+@media(max-width:600px){.alma-catalog-price-controls>div,.alma-catalog-price button{flex-basis:100%;width:100%}}

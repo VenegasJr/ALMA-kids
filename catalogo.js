@@ -14,6 +14,8 @@
     let currentCategory = 'todos';
     let currentSpace = 'todos';
     let currentSearch = '';
+    let currentBudget = 0;
+    let currentOrder = 'recomendado';
     let modalTrigger;
     let previousOverflow;
     const normalizar = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -89,18 +91,22 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
             const itemSpace = p.tamanoEspacio || 'compacto';
             const matchSpace = (currentSpace === 'todos' || itemSpace === currentSpace);
             const matchSearch = normalizar([p.nombre, p.categoriaNombre, p.resumen].join(' ')).includes(currentSearch);
-            return matchCat && matchSpace && matchSearch;
+            const matchBudget = !currentBudget || (Number.isFinite(p.precio) && p.precio <= currentBudget);
+            return matchCat && matchSpace && matchSearch && matchBudget;
         });
 
+        if (currentOrder === 'menor') productos.sort((a, b) => a.precio - b.precio);
+        if (currentOrder === 'mayor') productos.sort((a, b) => b.precio - a.precio);
+
         const resultado = document.getElementById('catalogo-resultados');
-        if (resultado) resultado.textContent = `${productos.length} ${productos.length === 1 ? 'opción encontrada' : 'opciones encontradas'} · Traslado por confirmar`;
+        if (resultado) resultado.textContent = `${productos.length} ${productos.length === 1 ? 'opción encontrada' : 'opciones encontradas'}${currentBudget ? ' · Hasta ' + formatearPrecio(currentBudget) + ' de referencia' : ''} · Traslado por confirmar`;
 
         if (productos.length === 0) {
             contenedor.innerHTML = `
                 <div class="catalogo-empty" style="padding: 3.5rem 1.5rem; text-align: center; grid-column: 1 / -1; background: #faf8f9; border-radius: 20px; border: 1px dashed #e2d5dc;">
                     <i class="fas fa-ruler-combined" style="font-size: 2.5rem; color: #ff6b9d; margin-bottom: 1rem; opacity: 0.7;"></i>
                     <h3 style="color: #2d2926; margin-bottom: 0.5rem; font-size: 1.25rem;">No encontramos juegos con esta búsqueda</h3>
-                    <p style="color: #666; max-width: 480px; margin: 0 auto 1.5rem auto; font-size: 0.95rem;">Prueba seleccionando <strong>"Todos los tamaños"</strong> o borra tu búsqueda para ver más opciones.</p>
+                    <p style="color: #666; max-width: 480px; margin: 0 auto 1.5rem auto; font-size: 0.95rem;">Prueba ampliando el presupuesto, cambiando el tamaño o borrando la búsqueda. También puedes restablecer todos los filtros.</p>
                     <button type="button" class="btn btn-secondary" onclick="window.restablecerFiltrosCatalogo()" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.25rem; font-size: 0.9rem; cursor: pointer;">
                         <i class="fas fa-rotate-left"></i> Restablecer filtros
                     </button>
@@ -110,7 +116,7 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
         }
 
         contenedor.innerHTML = productos.map((p, index) => {
-            const precioFmt = formatearPrecio(p.precio);
+            const precioFmt = formatearPrecio(p.precio, p.precioDesde);
             const suplemento = formatearSuplemento(p);
             const linkWsp = generarLinkWhatsApp(p);
             const badgeHtml = p.badge ? `<span class="catalogo-card-badge">${p.badge}</span>` : '';
@@ -182,6 +188,15 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
 
     // Configurar botones de filtro por categoría y espacio
     function initFiltros() {
+        document.getElementById('catalogo-presupuesto')?.addEventListener('change', event => {
+            currentBudget = Math.max(0, Number(event.target.value) || 0);
+            renderizarCatalogo();
+        });
+        document.getElementById('catalogo-orden')?.addEventListener('change', event => {
+            currentOrder = event.target.value;
+            renderizarCatalogo();
+        });
+        document.getElementById('catalogo-limpiar')?.addEventListener('click', () => window.restablecerFiltrosCatalogo());
         document.getElementById('catalogo-busqueda')?.addEventListener('input', event => {
             currentSearch = normalizar(event.target.value);
             renderizarCatalogo();
@@ -214,6 +229,12 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
         currentCategory = 'todos';
         currentSpace = 'todos';
         currentSearch = '';
+        currentBudget = 0;
+        currentOrder = 'recomendado';
+        const budget = document.getElementById('catalogo-presupuesto');
+        const order = document.getElementById('catalogo-orden');
+        if (budget) budget.value = '0';
+        if (order) order.value = 'recomendado';
         const search = document.getElementById('catalogo-busqueda');
         if (search) search.value = '';
         document.querySelectorAll('.catalogo-filter-btn').forEach((b, i) => {
@@ -236,7 +257,7 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
         previousOverflow = document.body.style.overflow;
 
         const modal = document.getElementById('catalogo-modal') || crearModalEstructura();
-        const precioFmt = formatearPrecio(producto.precio);
+        const precioFmt = formatearPrecio(producto.precio, producto.precioDesde);
         const suplemento = formatearSuplemento(producto);
         const linkWsp = generarLinkWhatsApp(producto);
 
