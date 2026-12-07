@@ -33,3 +33,22 @@ for(const theme of Object.keys(THEMES)){
  assert.ok(drawn.some(text=>text.includes('VISTA PREVIA')));assert.ok(drawn.some(text=>text.includes('María')));
 }
 console.log('PASS: trece diseños, texto adaptable, tipografía, colores seguros, contraste, límites de edición, cotización completa y tarifas dinámicas.');
+const {placement,printQuality,fileError}=ctx.module.exports;
+const small=variants(products)[0],large=variants(products)[2];
+const imageState=state({size:small.id,image:{width:6000,height:9000,name:'original.png'},imageFit:'contain',imageZoom:100},products);
+assert.equal(printQuality(imageState,small).ppi,254);assert.equal(printQuality(imageState,large).ppi,152);
+assert.equal(printQuality({...imageState,imageZoom:200},small).ppi,127);
+assert.equal(printQuality({...imageState,imageMode:'foto'},small).level,'detail');
+assert.equal(printQuality(imageState,{medidasEspacio:'desconocido'}),null);
+assert.equal(state({image:{width:10000,height:10000}},products).image,null);
+assert.equal(state({image:{width:-1,height:20}},products).image,null);
+const horizontal={...imageState,image:{width:6000,height:4000,name:'paisaje.jpg'}};
+assert.equal(placement(horizontal).w,600);assert.equal(placement(horizontal).h,400);
+assert.equal(placement({...horizontal,imageFit:'cover'}).h,900);assert.equal(placement({...horizontal,imageFit:'cover'}).w,1350);
+assert.equal(printQuality({...horizontal,imageFit:'cover'},small).ppi,112);
+assert.ok(placement({...horizontal,imageX:100}).x>placement(horizontal).x);
+assert.match(fileError({type:'text/html',size:100}),/JPG/);assert.match(fileError({type:'image/png',size:21*1024*1024}),/20 MB/);assert.equal(fileError({type:'image/jpeg',size:20000}),'');
+const fullMessage=message(imageState);assert.ok(fullMessage.includes('6000 × 9000'));assert.ok(fullMessage.includes('254 ppp'));assert.ok(fullMessage.includes('como documento'));assert.ok(!fullMessage.includes('Temática:'));
+const photoMessage=message({...imageState,imageMode:'foto'});assert.ok(photoMessage.includes('Temática:'));assert.ok(photoMessage.includes('Foto en plantilla'));
+assert.ok(publicPage.includes('id="cartel-image-file"'));assert.ok(publicPage.includes('no se sube a la web'));
+console.log('PASS: imagen propia, ajustes sin deformación, recorte, zoom, PPI por tamaño y área, archivos inválidos, megapíxeles y envío manual del original.');
