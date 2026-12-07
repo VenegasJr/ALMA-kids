@@ -154,6 +154,7 @@ Me encantó su catálogo y quisiera cotizar el siguiente servicio:
                         </div>
 
                         <p class="catalogo-card-desc">${p.resumen}</p>
+                        ${p.id === 'cartel-bienvenida' ? '<p><a class="btn-catalogo-details" href="/disena-tu-cartel.html">Diseñar mi cartel ↗</a></p>' : ''}
 
                         <div class="catalogo-card-incluye">
                             <strong class="catalogo-incluye-title">Qué incluye:</strong>
