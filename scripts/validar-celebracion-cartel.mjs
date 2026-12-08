@@ -1,0 +1,14 @@
+import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';
+const ctx={module:{exports:{}},Intl};vm.runInNewContext(await fs.readFile(new URL('../celebracion-cartel.js',import.meta.url),'utf8'),ctx);const {build,space}=ctx.module.exports;
+const cat={window:{}};vm.runInNewContext(await fs.readFile(new URL('../catalogo-datos.js',import.meta.url),'utf8'),cat);const products=cat.window.CATALOGO_PRODUCTOS;
+const input={size:'cartel-bienvenida-mediano',gameId:'pack-maximo',palette:'rosa',coordinate:true};
+let b=build(input,products);assert.equal(b.total,195000);assert.equal(b.from,false);assert.ok(b.suggestion.includes('Rosa / Blanco'));assert.ok(b.lines.some(l=>l.includes('Colores solicitados')));assert.ok(b.space.includes('ancho y largo'));
+b=build({...input,addMonitor:true,addLiquid:true},products);assert.equal(b.total,246000);assert.equal(b.from,true);assert.equal(b.hours,4);
+assert.equal(build({size:input.size},products).total,35000);assert.equal(build({...input,size:'inventado'},products).total,null);
+assert.equal(build({...input,gameId:'inexistente'},products).valid,false);
+const paused=JSON.parse(JSON.stringify(products));paused.find(p=>p.id==='pack-maximo').activo=false;assert.equal(build(input,paused).valid,false);
+const changed=JSON.parse(JSON.stringify(products));changed.find(p=>p.id==='pack-maximo').precio=180000;assert.equal(build(input,changed).total,215000);
+const castle=products.find(p=>p.id==='castillo-rosa');assert.ok(space(castle,{spaceWidth:2,spaceLength:2,spaceHeight:3}).includes('supera'));assert.ok(space(castle,{spaceWidth:3,spaceLength:4,spaceHeight:2}).includes('supera'));assert.ok(space(castle,{spaceWidth:3,spaceLength:4,spaceHeight:3}).includes('no confirma'));
+assert.ok(space(products.find(p=>p.id==='pack-maximo'),{spaceWidth:10,spaceLength:10}).includes('distribución completa'));
+assert.ok(!build({...input,coordinate:false},products).lines.some(l=>l.includes('Colores solicitados')));assert.ok(build({...input,custom:true},products).suggestion.includes('neutra'));
+console.log('PASS: cartel + juego sin duplicar, adicionales Desde, tarifas dinámicas, servicios pausados, colores optativos y orientación sin confirmar instalación.');

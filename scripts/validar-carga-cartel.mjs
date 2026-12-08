@@ -15,6 +15,7 @@ for(const [id,value]of Object.entries({theme:'arcoiris',palette:'rosa',font:'ele
 elements['cartel-size']=new Element('select');elements['cartel-size'].appendChild(new Element('option'));
 const form=elements['cartel-form'];form.checkValidity=()=>!elements['cartel-name'].invalid;form.reportValidity=form.checkValidity;form.reset=()=>{};
 const context={window:{CATALOGO_PRODUCTOS:catalog.window.CATALOGO_PRODUCTOS},document:{getElementById:id=>elements[id],createElement:tag=>new Element(tag),querySelectorAll:()=>elements['cartel-design-gallery'].children},Intl,Date,URL:{createObjectURL:()=>`blob:${pending.length}`,revokeObjectURL:url=>revoked.push(url)},Image:class{set src(url){this.url=url;this.naturalWidth=1280;this.naturalHeight=960;pending.push(this);}},setTimeout:()=>{}};
+vm.runInNewContext(await fs.readFile(new URL('../celebracion-cartel.js',import.meta.url),'utf8'),context);
 vm.runInNewContext(await fs.readFile(new URL('../cartel-editor.js',import.meta.url),'utf8'),context);
 const get=id=>elements['cartel-'+id];
 assert.equal(get('design-gallery').children.length,13);

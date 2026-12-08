@@ -16,6 +16,7 @@
  if(typeof document==='undefined')return;
  function init(){
   const groups=[
+   {parent:document.getElementById('cartel-form'),date:document.getElementById('cartel-date'),start:document.getElementById('cartel-start'),commune:document.getElementById('cartel-commune')},
    {parent:document.getElementById('pilot-quote-form'),date:document.querySelector('#pilot-quote-form [name="fecha"]'),start:document.querySelector('#pilot-quote-form [name="hora"]'),commune:document.querySelector('#pilot-quote-form [name="comuna"]')},
    {parent:document.getElementById('cotizador'),date:document.getElementById('cotizadorFechaInput'),start:document.getElementById('cotizadorHoraInput'),commune:document.getElementById('cotizadorComunaSelect')},
    {parent:document.querySelector('.catalogo-quick-check'),date:document.getElementById('quickCheckFecha'),commune:document.getElementById('quickCheckComuna')}

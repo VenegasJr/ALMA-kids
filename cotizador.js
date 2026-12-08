@@ -84,6 +84,8 @@
             if (!optSeleccionada) return;
 
             const baseId = optSeleccionada.value;
+            const cartelLink = document.getElementById('cotizadorCartel');
+            if (cartelLink) { cartelLink.href = '/disena-tu-cartel.html?juego=' + encodeURIComponent(baseId); cartelLink.hidden = !['packs', 'castillos', 'plaza'].includes(productos.find(p => p.id === baseId)?.categoria); }
             const productoBase = productos.find(p => p.id === baseId);
             const basePrecio = parseInt(optSeleccionada.getAttribute('data-precio') || '0', 10);
             const baseNombre = productoBase ? productoBase.nombre : optSeleccionada.text;
